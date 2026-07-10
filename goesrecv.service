@@ -1,0 +1,31 @@
+[Unit]
+Description=goesrecv reception chain for GEO-KOMPSAT-2A with SDR packet detection, recovery, and Telegram notification
+Documentation=https://pietern.github.io/goestools/
+Wants=network-online.target
+After=network-online.target
+
+# Disable systemd start-limit throttling because the Python watchdog now restarts
+# only the goesrecv child process internally. systemd still restarts the watchdog
+# if Python itself crashes.
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=lqy
+WorkingDirectory=/home/lqy
+EnvironmentFile=-/home/lqy/.env
+
+ExecStartPre=/usr/bin/test -x /usr/local/bin/goesrecv
+ExecStartPre=/usr/bin/test -f /home/lqy/goesrecv.conf
+ExecStart=/usr/bin/python3 /home/lqy/goesrecv-recovery.py
+
+Restart=always
+RestartSec=30
+Nice=-5
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=goesrecv-gk2a
+
+[Install]
+WantedBy=multi-user.target

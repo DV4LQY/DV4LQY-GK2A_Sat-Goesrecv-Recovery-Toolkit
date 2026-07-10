@@ -1,0 +1,20 @@
+# dash.py additions required
+# 1) Store demux on the Dashboard instance if not already present:
+self.demux = demux
+
+# 2) Add a helper method inside Dashboard:
+def get_environment(self):
+    env = getattr(self.demux, "environment", None)
+    if not env:
+        return {
+            "cpu_temp": None,
+            "ambient_temp": None,
+            "humidity": None,
+            "updated": 0,
+        }
+    return env
+
+# 3) Add an API route/handler that returns this payload for /api/environment:
+@app.route("/api/environment")
+def api_environment():
+    return jsonify(self.get_environment())

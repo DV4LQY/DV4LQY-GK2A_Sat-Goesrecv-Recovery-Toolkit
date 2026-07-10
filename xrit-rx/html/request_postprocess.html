@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Request Post Image Processing</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <link href='https://fonts.googleapis.com/css?family=Roboto' rel='stylesheet'>
+    <style>
+        body {
+            font-family: Roboto, Arial, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            margin: 0;
+            padding: 30px 16px;
+        }
+
+        .card {
+            max-width: 760px;
+            margin: 0 auto;
+            background: #111827;
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #38bdf8;
+        }
+
+        p {
+            color: #cbd5e1;
+        }
+
+        .grid {
+            display: grid;
+            gap: 16px;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px 14px;
+            border: 1px solid #475569;
+            border-radius: 10px;
+            background: #0f172a;
+            color: #e2e8f0;
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            padding: 12px 14px;
+            border: 1px solid #475569;
+            border-radius: 10px;
+            background: #0f172a;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #e2e8f0;
+        }
+
+        .radio-option input {
+            width: auto;
+            margin: 0;
+        }
+
+        button {
+            border: none;
+            background: #2563eb;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .links {
+            margin-top: 18px;
+        }
+
+        .links a {
+            color: #93c5fd;
+            text-decoration: none;
+        }
+
+        .note {
+            margin-top: 12px;
+            padding: 12px 14px;
+            background: #1e293b;
+            border-radius: 10px;
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        .required-note {
+            color: #fca5a5;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        @media (max-width: 640px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Request Post Image Processing</h2>
+        <p>Complete all required fields below. The system will email the admin with the request details and send a separate confirmation email to the requestee showing that the request was sent to admin.</p>
+
+        <form method="post" action="/api/postprocess/request">
+            <div class="grid">
+                <div>
+                    <label for="start_date">Start Date</label>
+                    <input id="start_date" name="start_date" type="date" required>
+                </div>
+
+                <div>
+                    <label for="end_date">End Date</label>
+                    <input id="end_date" name="end_date" type="date" required>
+                </div>
+
+                <div class="full">
+                    <label for="email">Return Email Address</label>
+                    <input id="email" name="email" type="email" placeholder="name@example.com" required>
+                </div>
+
+                <div class="full">
+                    <label for="purpose">Purpose</label>
+                    <textarea id="purpose" name="purpose" placeholder="Enter the purpose of the request" required></textarea>
+                </div>
+
+                <div>
+                    <label for="process_type">Type of Process</label>
+                    <select id="process_type" name="process_type" required>
+                        <option value="" selected disabled>Select type of process</option>
+                        <option value="CLUT">CLUT</option>
+                        <option value="Grayscale">Grayscale</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Do you want a timelapse video (span of the request)?</label>
+                    <div class="radio-group">
+                        <label class="radio-option" for="timelapse_yes">
+                            <input id="timelapse_yes" name="timelapse" type="radio" value="Yes" required>
+                            <span>Yes</span>
+                        </label>
+                        <label class="radio-option" for="timelapse_no">
+                            <input id="timelapse_no" name="timelapse" type="radio" value="No" required>
+                            <span>No</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="required-note">All fields are required.</div>
+
+            <div style="margin-top: 18px;">
+                <button type="submit">Submit Request</button>
+            </div>
+        </form>
+
+        <div class="note">
+            The requestee confirmation will include the request time, requested date range, purpose, process type, timelapse selection, requestee email, and the admin recipient.
+        </div>
+
+        <div class="links">
+            <a href="/index.html">← Back to Dashboard</a>
+        </div>
+    </div>
+</body>
+</html>

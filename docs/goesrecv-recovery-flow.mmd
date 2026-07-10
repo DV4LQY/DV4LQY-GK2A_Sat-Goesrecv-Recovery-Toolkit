@@ -1,0 +1,34 @@
+flowchart LR
+    ENV[".env<br/>runtime secrets and settings"]
+    GOSVC["goesrecv.service<br/>systemd unit"]
+    XRSVC["xrit-rx.service<br/>systemd unit"]
+    WATCHDOG["goesrecv-recovery.py<br/>watchdog, alerts, SLA logging"]
+    GOESCONF["/home/lqy/goesrecv.conf<br/>receiver config"]
+    GOESBIN["goesrecv binary<br/>/usr/local/bin or /usr/bin"]
+    XRITAPP["xrit-rx/xrit-rx.py<br/>LRIT/HRIT processor"]
+    XRITINI["xrit-rx/xrit-rx.ini<br/>input/output/dashboard config"]
+    XRITREQ["xrit-rx/requirements.txt<br/>Python dependencies"]
+    DASH["xrit-rx dashboard<br/>localhost:1695"]
+    SLA["/mnt/GK2A_Received/Goesrecv_SLA_logs<br/>CSV and generated reports"]
+    OUT["/mnt/GK2A_Received<br/>decoded image output"]
+    DOCS["README.md and docs/goesrecv-recovery-flow.mmd<br/>GitHub documentation"]
+    ARCHIVE["goesrecv-recovery.rar<br/>backup/distribution archive"]
+
+    ENV -->|"EnvironmentFile"| GOSVC
+    ENV -->|"EnvironmentFile"| XRSVC
+    GOSVC -->|"ExecStart"| WATCHDOG
+    WATCHDOG -->|"launches and monitors"| GOESBIN
+    WATCHDOG -->|"uses"| GOESCONF
+    WATCHDOG -->|"writes"| SLA
+    WATCHDOG -->|"reads environment API"| DASH
+
+    XRSVC -->|"starts after goesrecv.service"| XRITAPP
+    XRITAPP -->|"loads"| XRITINI
+    XRITAPP -->|"needs"| XRITREQ
+    XRITINI -->|"connects to goesrecv localhost:5004"| GOESBIN
+    XRITAPP -->|"serves"| DASH
+    XRITAPP -->|"writes decoded products"| OUT
+
+    DOCS -->|"documents"| WATCHDOG
+    DOCS -->|"documents"| XRITAPP
+    ARCHIVE -.->|"optional backup"| WATCHDOG

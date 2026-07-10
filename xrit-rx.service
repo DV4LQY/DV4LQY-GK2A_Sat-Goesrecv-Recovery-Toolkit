@@ -1,0 +1,25 @@
+[Unit]
+Description=xrit-rx - LRIT/HRIT Downlink Processor
+Documentation=https://github.com/sam210723/xrit-rx
+Wants=network-online.target goesrecv.service
+After=network-online.target goesrecv.service
+
+[Service]
+Type=simple
+User=lqy
+SupplementaryGroups=gpio
+WorkingDirectory=/home/lqy/xrit-rx
+EnvironmentFile=/home/lqy/.env
+ExecStart=/usr/bin/python3 /home/lqy/xrit-rx/xrit-rx.py
+TimeoutStartSec=60
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=xrit-rx
+
+Restart=always
+RestartSec=10
+Nice=-5
+
+[Install]
+WantedBy=multi-user.target
